@@ -8,11 +8,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>SoOrder — Mon compte</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-Bwt_e6K0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-0a8W_T3e.css">
+    <link rel="preload" href="./assets/montserrat-latin-CNSrd6NQ.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Écran de connexion : sa caisse de légumes est demandée tout de suite, sans attendre le programme (pas pour une personne déjà connectée ni sur les pages ouvertes par un lien) -->
+    <script>
+      try {
+        if (!/^#\/(c|cuisine|bon|attestation-grta|b|offre|stop|cmd|commander|rdv|doc|ecran-depot)\//.test(location.hash)
+          && !Object.keys(localStorage).some(function (k) { return /^sb-.+-auth-token$/.test(k); })) {
+          var l = document.createElement('link');
+          l.rel = 'preload'; l.as = 'image';
+          l.setAttribute('imagesrcset', './caisse-480.webp 480w, ./caisse-720.webp 720w, ./caisse-1200.webp 1200w');
+          l.setAttribute('imagesizes', '(max-width: 880px) 240px, 580px');
+          l.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(l);
+        }
+      } catch (e) { /* stockage bloqué : l'image se charge comme avant */ }
+    </script>
+    <script type="module" crossorigin src="./assets/index-D1Ns0h77.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BTXmSOLc.css">
   </head>
   <body>
     <div id="root"></div>
